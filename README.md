@@ -79,6 +79,21 @@ pio device monitor --baud 9600
 
 The project uses the Arduino framework and the `LiquidCrystal` library configured in `platformio.ini`.
 
+## CI/CD
+
+GitHub Actions builds the Arduino Uno firmware for every push and pull request.
+Successful builds upload `firmware.hex` and `firmware.elf` as workflow artifacts.
+
+To publish a firmware release, push a semantic version tag:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The tagged workflow run builds the firmware and attaches both output files to a
+GitHub release.
+
 ## Operation
 
 1. On startup, the LCD displays **Welcome!** for two seconds, then shows the live state of the four spaces (`0` = empty, `1` = occupied).
